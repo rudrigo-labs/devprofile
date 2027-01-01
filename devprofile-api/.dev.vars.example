@@ -1,0 +1,40 @@
+# ============================================================================
+# .dev.vars.example — Variáveis de ambiente locais da devprofile-api
+# Copie este arquivo para ".dev.vars" na raiz do projeto e preencha os valores.
+# NUNCA versione o arquivo ".dev.vars" no Git (ele contém segredos reais).
+# Em produção, essas 9 chaves são cadastradas nos Secrets do GitHub Actions
+# e enviadas para o Worker na Cloudflare durante o deploy.
+# ============================================================================
+
+# URL de conexão HTTP do banco de dados Turso (libSQL / SQLite na nuvem).
+# Exemplo: libsql://devprofile-db-seuusuario.turso.io
+TURSO_DATABASE_URL=
+
+# Token de autenticação gerado no painel do Turso para acessar o banco acima.
+TURSO_AUTH_TOKEN=
+
+# Chave secreta usada no header "X-API-Key" para autenticar scripts externos
+# (como .bat ou PowerShell) nas rotas de escrita. Use uma string aleatória forte.
+API_KEY=
+
+# Segredo usado para assinar e validar os tokens JWT salvos no cookie HttpOnly
+# da sessão do painel devprofile-admin. Recomendado: mínimo de 32 bytes aleatórios.
+JWT_SECRET=
+
+# Nome da sua nuvem (Cloud Name) obtido no painel inicial do Cloudinary.
+CLOUDINARY_CLOUD_NAME=
+
+# Chave pública da API (API Key) do Cloudinary para uploads autenticados.
+CLOUDINARY_API_KEY=
+
+# Segredo da API (API Secret) do Cloudinary usado pelo servidor para assinar uploads.
+CLOUDINARY_API_SECRET=
+
+# Nome da pasta raiz no Cloudinary onde a foto de perfil e os documentos serão salvos.
+# Exemplo: devprofile-app
+CLOUDINARY_APP_FOLDER=
+
+# Origens permitidas no CORS, separadas por vírgula e sem barra no final.
+# Opcional em dev local (fallback: localhost:5173, 5174 e 5175).
+# Exemplo: https://seu-site.pages.dev,https://seu-admin.pages.dev
+ALLOWED_CORS=

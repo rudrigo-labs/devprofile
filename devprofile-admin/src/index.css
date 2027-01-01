@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+    html,
+    body,
+    #root {
+        min-height: 100%;
+        background-color: #020617;
+        color: #e2e8f0;
+        color-scheme: dark;
+    }
+}

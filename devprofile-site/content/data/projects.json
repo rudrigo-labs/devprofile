@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Nome do Projeto",
+    "subtitle": "Subtítulo curto do projeto",
+    "shortDescription": "Resumo curto exibido nos cards da listagem de projetos.",
+    "fullDescription": "Descrição completa exibida na página de detalhes do projeto: o que ele faz, o problema que resolve e como foi construído.",
+    "technologies": [
+      "Tecnologia 1",
+      "Tecnologia 2",
+      "Tecnologia 3"
+    ],
+    "githubUrl": "https://github.com/seu-usuario/seu-projeto",
+    "downloadUrl": "https://... endereço completo do arquivo para download (hospede onde quiser, ex.: release do GitHub)",
+    "downloadLabel": "Texto do botão de download (ex.: Baixar instalador)"
+  },
+  {
+    "title": "Outro Projeto",
+    "subtitle": "Subtítulo curto do outro projeto",
+    "shortDescription": "Resumo curto exibido nos cards da listagem de projetos.",
+    "fullDescription": "Descrição completa exibida na página de detalhes do projeto. Os campos githubUrl, downloadUrl e downloadLabel são opcionais: este exemplo não os tem.",
+    "technologies": [
+      "Tecnologia 1",
+      "Tecnologia 2"
+    ]
+  }
+]

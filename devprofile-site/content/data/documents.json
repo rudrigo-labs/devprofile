@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Título do documento (ex.: Currículo)",
+    "url": "https://exemplo.com/seu-documento.pdf"
+  },
+  {
+    "title": "Outro documento (ex.: Certificado)",
+    "url": "https://exemplo.com/outro-documento.pdf"
+  }
+]

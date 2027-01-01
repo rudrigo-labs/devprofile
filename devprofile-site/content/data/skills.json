@@ -1,0 +1,17 @@
+[
+  {
+    "category": "Nome da categoria (ex.: Linguagens)",
+    "items": [
+      "Skill 1",
+      "Skill 2",
+      "Skill 3"
+    ]
+  },
+  {
+    "category": "Outra categoria (ex.: Ferramentas)",
+    "items": [
+      "Ferramenta 1",
+      "Ferramenta 2"
+    ]
+  }
+]

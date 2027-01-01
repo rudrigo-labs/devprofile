@@ -1,0 +1,56 @@
+name: Deploy Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      description:
+        description: 'Descrição do deploy (ex.: ajuste no layout, correção de paginação)'
+        required: false
+        default: 'Deploy manual via GitHub Actions'
+        type: string
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Registrar descrição do deploy
+        run: |
+          echo "Descrição: ${{ inputs.description }}"
+          echo "### Deploy do devprofile-admin" >> $GITHUB_STEP_SUMMARY
+          echo "**Descrição:** ${{ inputs.description }}" >> $GITHUB_STEP_SUMMARY
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build e preparar artefato Cloudflare Pages
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: |
+          npm run build
+          echo "/* /index.html 200" > dist/_redirects
+
+      - name: Garantir projeto no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages project create devprofile-admin --production-branch=main
+        continue-on-error: true
+
+      - name: Deploy no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy dist --project-name=devprofile-admin --branch=main --commit-message="${{ inputs.description }}"

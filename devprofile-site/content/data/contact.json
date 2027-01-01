@@ -1,0 +1,22 @@
+[
+  {
+    "type": "email",
+    "value": "seu@email.com"
+  },
+  {
+    "type": "whatsapp",
+    "value": "(00) 00000-0000"
+  },
+  {
+    "type": "phone",
+    "value": "(00) 00000-0000"
+  },
+  {
+    "type": "linkedin",
+    "value": "https://www.linkedin.com/in/seu-usuario"
+  },
+  {
+    "type": "github",
+    "value": "https://github.com/seu-usuario"
+  }
+]

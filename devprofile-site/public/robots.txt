@@ -1,0 +1,9 @@
+# robots.txt — troque seu-dominio.com.br pelo seu domínio
+
+User-agent: *
+Allow: /
+
+# Bloquear arquivos de dados
+Disallow: /*.json$
+
+Sitemap: https://seu-dominio.com.br/sitemap.xml

@@ -1,0 +1,50 @@
+name: Deploy Cloudflare Pages
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build e preparar artefato Cloudflare Pages
+        env:
+          VITE_DATA_SOURCE: ${{ secrets.VITE_DATA_SOURCE }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: |
+          npm run build
+          mkdir -p dist/data dist/docs dist/files
+          cp -r content/data/. dist/data/ 2>/dev/null || true
+          cp -r content/photo/. dist/data/ 2>/dev/null || true
+          cp -r content/docs/. dist/docs/ 2>/dev/null || true
+          cp -r content/files/. dist/files/ 2>/dev/null || true
+          echo "/* /index.html 200" > dist/_redirects
+
+      - name: Garantir projeto no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages project create devprofile --production-branch=main
+        continue-on-error: true
+
+      - name: Deploy no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy dist --project-name=devprofile --branch=main
